@@ -1,6 +1,7 @@
 import pandas as pd
 import glob
 from fpdf import FPDF
+from fpdf.enums import XPos, YPos
 from pathlib import Path
 filepaths = glob.glob("invoices/*.xlsx")
 
@@ -9,7 +10,13 @@ for filepath in filepaths:
     pdf = FPDF(orientation="P", unit="mm", format="A4")
     pdf.add_page()
     filename = Path(filepath).stem
-    invoice_no = filename.split("-")[0]
-    pdf.set_font("Helvetica", size=16, style="B")
-    pdf.cell(w=50, h=8, text=f"Invoice no. {invoice_no}")
+    invoice_no, date = filename.split("-")
+
+    pdf.set_font(family="Helvetica", size=16, style="B")
+    pdf.cell(w=50, h=8, text=f"Invoice no. {invoice_no}",new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+    pdf.set_font(family="Helvetica", size=16, style="B")
+    pdf.cell(w=50, h=8, text=f"Date {date}")
+
     pdf.output(f"PDF/{filename}.pdf")
+
