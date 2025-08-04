@@ -41,5 +41,23 @@ for filepath in filepaths:
         pdf.cell(w=30, h=8, text=str(row["price_per_unit"]), border = 1)
         pdf.cell(w=20, h=8, text=str(row["total_price"]), border = 1,new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
+    total_amount = df["total_price"].sum()
+    pdf.set_font(family="Helvetica", size=10)
+    pdf.set_text_color(r=80, g=80, b=80)
+    pdf.cell(w=30, h=8, text="", border=1)
+    pdf.cell(w=70, h=8, text="", border=1)
+    pdf.cell(w=40, h=8, text="", border=1)
+    pdf.cell(w=30, h=8, text="", border=1)
+    pdf.cell(w=20, h=8, text=str(total_amount), border=1, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+    pdf.set_font(family="Helvetica", size=10)
+    pdf.set_text_color(r=80, g=80, b=80)
+    pdf.cell(w=30, h=8, text=f"the total price is = {total_amount}",new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+
+    pdf.set_font(family="Helvetica", size=10)
+    pdf.set_text_color(r=80, g=80, b=80)
+    pdf.cell(w=30, h=8, text="HARI OM ")
+    pdf.image("zen.png", w=10)
     pdf.output(f"PDF/{filename}.pdf")
 
